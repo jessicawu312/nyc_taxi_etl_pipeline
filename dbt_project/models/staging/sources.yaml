@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Airflow從Postgres抽取後，寫入Snowflake的原始資料層，不做任何轉換"
+    database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+    schema: RAW
+    tables:
+      - name: yellow_taxi_trips
+        description: "NYC Yellow Taxi每日行程原始資料，一天一批寫入"

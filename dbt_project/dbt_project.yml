@@ -1,0 +1,25 @@
+name: 'nyc_taxi'
+version: '1.0.0'
+config-version: 2
+
+# 要對應到 profiles.yml 裡的 profile 名稱
+profile: 'nyc_taxi'
+
+model-paths: ["models"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  nyc_taxi:
+    staging:
+      # staging層先用view就好，不用真的把資料複製一份出來，
+      # 之後intermediate/mart層資料量變小、查詢變複雜時，才考慮改成table
+      +materialized: view
+    intermediate:
+      # intermediate層開始做聚合計算，資料量比staging小很多，
+      # 但查詢邏輯變複雜，用table實體化，之後重複查詢速度會比每次重算的view快，
+      # 缺點是資料更新要重新dbt run，這個取捨在資料量不大的情況下是合理的
+      +materialized: table
+    marts:
+      # mart層是最終給下游使用（分析、之後的異常偵測+LLM摘要）的表，
+      # 一樣用table，查詢效能最重要
+      +materialized: table

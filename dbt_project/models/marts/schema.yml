@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: fct_hourly_trip_stats
+    description: "加上星期幾/週末標記的最終分析用小時統計表"
+    columns:
+      - name: pickup_hour
+        tests:
+          - not_null
+          - unique
+      - name: trip_count
+        description: "這個小時的行程總數，不應為負數"
+        tests:
+          - not_null
+          - non_negative
+      - name: avg_fare_amount
+        description: "平均車資，不應為負數"
+        tests:
+          - non_negative
+      - name: is_weekend
+        description: "是否為週末"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true, false]

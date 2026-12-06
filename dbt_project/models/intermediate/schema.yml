@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_hourly_trip_stats
+    description: "以小時為單位的NYC Taxi行程聚合統計"
+    columns:
+      - name: pickup_hour
+        description: "統計的小時（每小時一筆聚合結果）"
+        tests:
+          - not_null
+          - unique
+      - name: trip_count
+        description: "這個小時的行程總數"
+        tests:
+          - not_null

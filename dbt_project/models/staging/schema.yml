@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_yellow_taxi_trips
+    description: "清理過的NYC Taxi行程資料，欄位已標準化命名，並排除已知的時間戳記異常"
+    columns:
+      - name: pickup_datetime
+        description: "上車時間"
+        tests:
+          - not_null
+      - name: dropoff_datetime
+        description: "下車時間"
+        tests:
+          - not_null
+      - name: vendor_id
+        description: "計程車業者代碼"
+        tests:
+          - not_null

@@ -1,0 +1,15 @@
+nyc_taxi:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: ACCOUNTADMIN
+      database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+      # dbt轉換出來的模型，會放在這個schema，跟raw分開，
+      # 這樣「原始資料」跟「dbt處理過的資料」在Snowflake裡一眼就能分清楚
+      schema: DBT_DEV
+      threads: 4
